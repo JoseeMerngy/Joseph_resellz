@@ -1,77 +1,214 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Joseph Resells</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#171717">
+<meta name="theme-color" content="#080808">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-*{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#212121;color:#ececec}
-header{background:#171717;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid #333}
-header h1{margin:0;font-size:22px}header p{color:#25D366;margin:3px 0;font-size:13px}
-#menuBtn{background:none;border:0;color:#fff;font-size:32px}
-#menu{display:none;background:#171717;padding:10px}
-#menu button{width:100%;padding:14px;margin:5px 0;background:#2f2f2f;color:#fff;border:0;border-radius:10px;text-align:left;font-size:16px}
-.tools{padding:10px;display:flex;gap:8px}
-.tools input,.tools select{padding:12px;border:1px solid #444;border-radius:10px;width:100%;background:#2f2f2f;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
-.card{background:#2f2f2f;border:1px solid #3a3a3a;border-radius:14px;overflow:hidden}
-.card img{width:100%;height:170px;object-fit:cover;background:#171717}
-.info{padding:10px}.price{color:#25D366;font-weight:bold;font-size:18px}
-.badge{display:inline-block;padding:4px 8px;border-radius:20px;color:#fff;font-size:12px;font-weight:bold}
-.available{background:#128C4A}.sold{background:#e53935}
-.wa{background:#25D366;color:#fff;padding:12px;border-radius:10px;font-weight:bold;width:100%;border:0}
-#adminPage{display:none;padding:15px}
-input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#2f2f2f;color:#fff;font-size:16px}
-.btn{width:100%;padding:13px;margin:6px 0;border-radius:10px;background:#ececec;color:#111;font-weight:bold;border:0}
-.red{background:#e53935;color:#fff}.green{background:#128C4A;color:#fff}.grey{background:#444;color:#fff}
-.empty{text-align:center;padding:40px;color:#aaa;grid-column:1/-1}
-footer{text-align:center;padding:20px;color:#aaa}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+*{box-sizing:border-box;font-family:Inter,system-ui,Arial;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#080808;color:#fff;padding-bottom:96px}
+button{cursor:pointer}input,select,textarea{outline:none}
+header{position:sticky;top:0;z-index:30;padding:14px 16px;background:rgba(8,8,8,.85);backdrop-filter:blur(20px);border-bottom:1px solid #1f1f1f;display:flex;align-items:center;gap:12px}
+.burger{width:46px;height:46px;flex:0 0 46px;border-radius:15px;border:1px solid #2a2a2a;background:#161616;color:#fff;font-size:24px}
+.logo{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
+.logo img{width:44px;height:44px;border-radius:14px;object-fit:cover;background:#222}
+.logo h1{font-size:19px;margin:0;letter-spacing:-.6px;white-space:nowrap}
+.logo p{margin:2px 0 0;color:#25D366;font-size:12px;font-weight:800}
+#installBtn{display:none;background:#25D366;color:#03130a;border:0;border-radius:999px;padding:11px 14px;font-weight:900}
+#overlay{display:none;position:fixed;inset:0;background:#000a;z-index:40;backdrop-filter:blur(3px)}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:330px;background:#101010;z-index:50;transform:translateX(-105%);transition:.28s;padding:22px;border-right:1px solid #262626;overflow:auto}
+#drawer.open{transform:none}
+.drawerTop{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.drawerTop img{width:56px;height:56px;border-radius:17px;object-fit:cover}
+.drawerTop h2{margin:0;font-size:21px}.drawerTop p{margin:3px 0;color:#25D366;font-weight:800;font-size:13px}
+.close{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid #2c2c2c;background:#1a1a1a;color:#fff;font-size:18px}
+.label{color:#777;font-size:11px;font-weight:900;letter-spacing:2px;margin:22px 4px 10px}
+.drawerBtn{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:16px;margin:7px 0;border-radius:17px;border:1px solid #242424;background:#171717;color:#fff;font-size:16px;font-weight:750}
+.drawerBtn span{font-size:21px}.drawerBtn small{display:block;color:#888;font-weight:600;margin-top:2px}
+.greenBtn{background:#25D366!important;color:#03130a!important;border:0!important}
+.hero{margin:16px;padding:26px 22px;border-radius:30px;border:1px solid #292929;background:radial-gradient(circle at 90% 0,#25D36666,transparent 42%),linear-gradient(145deg,#202020,#0f0f0f);overflow:hidden}
+.hero small{color:#25D366;font-weight:950;letter-spacing:2.5px}
+.hero h2{font-size:38px;line-height:.98;letter-spacing:-1.8px;margin:12px 0}
+.hero p{color:#aaa;line-height:1.55;margin:0 0 20px}
+.heroRow{display:flex;gap:10px}.heroRow button{flex:1;padding:15px;border-radius:16px;border:0;font-weight:950;font-size:15px}
+.primary{background:#25D366;color:#03130a}.dark{background:#262626;color:#fff;border:1px solid #363636!important}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:0 16px 16px}
+.stat{background:#141414;border:1px solid #242424;border-radius:20px;padding:15px;text-align:center}
+.stat b{font-size:22px;display:block}.stat span{color:#888;font-size:11px;font-weight:800;letter-spacing:1px}
+.searchWrap{margin:0 16px 12px;position:relative}
+.searchWrap input{width:100%;padding:17px 17px 17px 50px;border-radius:19px;border:1px solid #2a2a2a;background:#151515;color:#fff;font-size:16px}
+.searchWrap:before{content:"⌕";position:absolute;left:18px;top:12px;font-size:25px;color:#888}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:2px 16px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:11px 16px;border-radius:999px;border:1px solid #2d2d2d;background:#161616;color:#ddd;font-weight:850}
+.chip.active{background:#fff;color:#000;border-color:#fff}
+.sectionTitle{display:flex;justify-content:space-between;align-items:end;margin:4px 18px 12px}
+.sectionTitle h3{margin:0;font-size:23px;letter-spacing:-.7px}.sectionTitle span{color:#888;font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:0 16px}
+.card{background:#151515;border:1px solid #262626;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px #0006}
+.cardImg{position:relative}.card img{width:100%;height:176px;object-fit:cover;display:block;background:#222}
+.badge{position:absolute;top:10px;left:10px;padding:6px 9px;border-radius:999px;font-size:10px;font-weight:950;letter-spacing:.7px}
+.available{background:#25D366;color:#03130a}.sold{background:#ff3b30;color:#fff}
+.catTag{position:absolute;bottom:10px;left:10px;padding:6px 9px;border-radius:999px;background:#000b;backdrop-filter:blur(8px);font-size:11px;font-weight:850}
+.info{padding:13px}.info h3{margin:0 0 5px;font-size:16px;line-height:1.25}
+.price{color:#25D366;font-size:19px;font-weight:950;letter-spacing:-.4px}
+.desc{color:#999;font-size:13px;line-height:1.45;min-height:36px;margin:7px 0 12px}
+.wa{width:100%;padding:13px;border:0;border-radius:14px;background:#25D366;color:#03130a;font-weight:950}
+.soldBtn{width:100%;padding:13px;border:0;border-radius:14px;background:#2a2a2a;color:#888;font-weight:900}
+.empty{grid-column:1/-1;text-align:center;color:#888;padding:55px 20px;background:#121212;border:1px dashed #2b2b2b;border-radius:24px}
+.bottomNav{position:fixed;left:14px;right:14px;bottom:14px;z-index:35;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;border-radius:24px;background:rgba(22,22,22,.92);backdrop-filter:blur(20px);border:1px solid #2d2d2d;box-shadow:0 20px 50px #000c}
+.bottomNav button{border:0;background:transparent;color:#aaa;padding:10px 4px;border-radius:17px;font-weight:900;font-size:12px}
+.bottomNav button b{display:block;font-size:21px;margin-bottom:2px}
+.bottomNav button.active{background:#fff;color:#000}
+#adminPage{display:none;padding:16px}
+.adminHero{padding:24px;border-radius:28px;background:radial-gradient(circle at top right,#25D36655,transparent 45%),linear-gradient(145deg,#202020,#101010);border:1px solid #2b2b2b;margin-bottom:14px}
+.adminHero small{color:#25D366;font-weight:950;letter-spacing:2px}
+.adminHero h2{font-size:32px;margin:8px 0;letter-spacing:-1.2px}.adminHero p{color:#999;margin:0;line-height:1.5}
+.panel{background:#131313;border:1px solid #262626;border-radius:26px;padding:18px;margin-bottom:14px}
+.panel h3{margin:0 0 5px;font-size:20px}.panel p{color:#888;line-height:1.45}
+.field{width:100%;padding:16px;margin:7px 0;border-radius:16px;border:1px solid #2c2c2c;background:#1b1b1b;color:#fff;font-size:16px}
+textarea.field{min-height:92px;resize:vertical}
+.btn{width:100%;padding:16px;margin:7px 0;border-radius:16px;border:0;font-weight:950;font-size:16px}
+.white{background:#fff;color:#000}.green{background:#25D366;color:#03130a}.red{background:#ff3b30;color:#fff}.grey{background:#2a2a2a;color:#fff}
+.upload{border:1.5px dashed #3a3a3a;border-radius:20px;padding:22px;text-align:center;background:#181818;color:#aaa;font-weight:800}
+.upload b{color:#fff;font-size:17px}
+#preview{width:100%;max-height:330px;object-fit:cover;border-radius:20px;display:none;margin-top:10px}
+.adminStats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
+.adminStat{padding:18px;border-radius:22px;background:#151515;border:1px solid #282828}
+.adminStat b{font-size:27px;display:block;letter-spacing:-1px}.adminStat span{color:#888;font-size:12px;font-weight:850}
+.catCreate{display:flex;gap:9px}.catCreate input{flex:1}.catCreate button{flex:0 0 112px}
+.adminChips{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.adminChip{padding:11px 15px;border-radius:999px;border:1px solid #333;background:#1d1d1d;color:#eee;font-weight:900}
+.adminChip.active{background:#25D366;color:#03130a;border-color:#25D366}
+.selectedCat{background:#0d2416;border:1px solid #1e5c38;color:#7dffab;padding:13px 15px;border-radius:15px;font-weight:850}
+.manageCard{display:flex;gap:13px;background:#171717;border:1px solid #282828;border-radius:21px;padding:11px;margin:11px 0}
+.manageCard img{width:82px;height:82px;border-radius:16px;object-fit:cover}
+.manageCard h4{margin:2px 0 4px}.manageCard p{margin:0;color:#25D366;font-weight:900}
+.manageBtns{display:flex;gap:7px;margin-top:10px}.manageBtns button{flex:1;padding:10px 5px;border:0;border-radius:11px;font-weight:900}
+footer{text-align:center;color:#666;padding:28px 16px 8px;font-size:13px;line-height:1.6}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}body{max-width:1100px;margin:auto}.bottomNav{max-width:520px;margin:auto}}
 </style></head><body>
 
-<header><div><h1>Joseph Resells</h1><p>Call / WhatsApp: 0140658039</p></div>
-<button id="menuBtn" onclick="toggleMenu()">☰</button></header>
+<div id="overlay" onclick="closeDrawer()"></div>
+<aside id="drawer">
+  <div class="drawerTop">
+    <img src="icon.png" alt="">
+    <div><h2>Joseph Resells</h2><p>● Online • Eldoret</p></div>
+    <button class="close" onclick="closeDrawer()">✕</button>
+  </div>
 
-<nav id="menu">
-<button onclick="showPage('all')">🏠 All Items</button>
-<button onclick="showPage('admin')">🔐 Admin</button>
-<button onclick="chatJoseph()">💬 Chat on WhatsApp</button>
-<button onclick="location.href='tel:0140658039'">📞 Call Joseph: 0140658039</button>
-<button onclick="shareShop()">📤 Share Shop Link</button>
+  <div class="label">SHOP</div>
+  <button class="drawerBtn" onclick="closeDrawer();showPage('all')"><span>🏠</span><div>All Items<small>Browse everything available</small></div></button>
+  <button class="drawerBtn" onclick="closeDrawer();shareShop()"><span>📤</span><div>Share Shop<small>Send link to a friend</small></div></button>
+
+  <div class="label">CONTACT US</div>
+  <button class="drawerBtn greenBtn" onclick="chatJoseph()"><span>💬</span><div>WhatsApp Us<small>Fastest reply • 0140658039</small></div></button>
+  <button class="drawerBtn" onclick="location.href='tel:0140658039'"><span>📞</span><div>Call Joseph<small>0140658039</small></div></button>
+  <button class="drawerBtn" onclick="copyNumber()"><span>📋</span><div>Copy Number<small>Save our contact</small></div></button>
+
+  <div class="label">JOSEPH RESELLS</div>
+  <button class="drawerBtn" onclick="closeDrawer();document.getElementById('search').focus()"><span>🔎</span><div>Search Items<small>Phones, shoes, clothes...</small></div></button>
+</aside>
+
+<header>
+  <button class="burger" onclick="openDrawer()" aria-label="Menu">☰</button>
+  <div class="logo" onclick="secretAdmin()">
+    <img src="icon.png" alt="">
+    <div><h1>Joseph Resells</h1><p>● Call / WhatsApp: 0140658039</p></div>
+  </div>
+  <button id="installBtn" onclick="installApp()">Install</button>
+</header>
+
+<main id="allPage">
+  <section class="hero">
+    <small>JOSEPH RESELLS • ELDORET</small>
+    <h2>Clean deals.<br>Real prices.<br>No stories.</h2>
+    <p>Tap an item, order on WhatsApp, and talk directly to Joseph. New stock drops here first.</p>
+    <div class="heroRow">
+      <button class="primary" onclick="document.getElementById('itemsTitle').scrollIntoView({behavior:'smooth'})">Shop Now ↓</button>
+      <button class="dark" onclick="chatJoseph()">💬 WhatsApp</button>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><b id="statTotal">0</b><span>ITEMS</span></div>
+    <div class="stat"><b id="statAvailable">0</b><span>AVAILABLE</span></div>
+    <div class="stat"><b id="statCats">0</b><span>CATEGORIES</span></div>
+  </section>
+
+  <div class="searchWrap"><input id="search" placeholder="Search phones, shoes, TVs..." oninput="render()"></div>
+  <div id="filterChips" class="chips"></div>
+
+  <div class="sectionTitle" id="itemsTitle"><h3>Latest Drops 🔥</h3><span id="resultCount"></span></div>
+  <div id="grid" class="grid"><div class="empty">Loading items...</div></div>
+  <footer>Joseph Resells © 2026<br>Call / WhatsApp: 0140658039</footer>
+</main>
+
+<main id="adminPage">
+  <section class="adminHero">
+    <small>PRIVATE • ADMIN ONLY</small>
+    <h2>Joseph Control Room 👑</h2>
+    <p>Post stock, create categories, mark sold and manage your whole shop from here.</p>
+  </section>
+
+  <section id="loginBox" class="panel">
+    <h3>🔐 Admin Login</h3>
+    <p>Enter your password to unlock the dashboard.</p>
+    <input class="field" type="password" id="pass" placeholder="Admin password" onkeydown="if(event.key==='Enter')login()">
+    <button class="btn green" onclick="login()">Unlock Dashboard →</button>
+    <button class="btn grey" onclick="showPage('all')">← Back to Shop</button>
+  </section>
+
+  <section id="panel" style="display:none">
+    <div class="adminStats">
+      <div class="adminStat"><b id="aTotal">0</b><span>Total items</span></div>
+      <div class="adminStat"><b id="aAvailable">0</b><span>Available now</span></div>
+      <div class="adminStat"><b id="aSold">0</b><span>Sold items</span></div>
+      <div class="adminStat"><b id="aValue">KSh 0</b><span>Available stock value</span></div>
+    </div>
+
+    <div class="panel">
+      <h3>🏷️ Categories</h3>
+      <p>Create your own category once. It will stay here as a chip you tap whenever posting something similar.</p>
+      <div class="catCreate">
+        <input class="field" id="newCategory" placeholder="e.g. Watches, Sofas, Laptops">
+        <button class="btn white" onclick="createCategory()">+ Create</button>
+      </div>
+      <div class="label">TAP CATEGORY FOR THIS ITEM</div>
+      <div id="adminChips" class="adminChips"></div>
+      <div class="selectedCat">Selected: <span id="selectedCatText">Phones</span></div>
+    </div>
+
+    <div class="panel">
+      <h3>➕ Post New Item</h3>
+      <p>Add a clear photo, name, price and description. It goes online for everyone instantly.</p>
+      <label class="upload" for="photo"><b>📸 Tap to add photo</b><br>Use a bright, clear picture</label>
+      <input type="file" id="photo" accept="image/*" hidden>
+      <img id="preview">
+      <input class="field" id="itemName" placeholder="Item name e.g. Samsung A14 128GB">
+      <input class="field" id="itemPrice" type="number" placeholder="Price e.g. 15000">
+      <textarea class="field" id="itemDesc" placeholder="Description e.g. Very clean, battery strong, receipt available"></textarea>
+      <button class="btn green" id="addBtn" onclick="addItem()">🚀 Post Item Online</button>
+      <p id="msg" style="font-weight:900"></p>
+    </div>
+
+    <div class="panel">
+      <h3>📦 Manage Items</h3>
+      <p>Mark items sold or delete old stock.</p>
+      <div id="adminList"></div>
+    </div>
+
+    <button class="btn grey" onclick="showPage('all')">👀 View Shop Like Customer</button>
+    <button class="btn red" onclick="logout()">Logout Admin</button>
+  </section>
+</main>
+
+<nav class="bottomNav">
+  <button id="navHome" class="active" onclick="showPage('all')"><b>⌂</b>Home</button>
+  <button onclick="openDrawer()"><b>☰</b>Contact</button>
+  <button onclick="chatJoseph()"><b>💬</b>WhatsApp</button>
 </nav>
-
-<section id="allPage">
-<div class="tools">
-<input id="search" placeholder="Search item..." oninput="render()">
-<select id="filter" onchange="render()">
-<option value="All">All Categories</option><option>Phones</option><option>Shoes</option>
-<option>Clothes</option><option>Electronics</option><option>Other</option>
-</select></div>
-<div id="grid" class="grid"><div class="empty">Loading items...</div></div>
-</section>
-
-<section id="adminPage">
-<div id="loginBox"><h3>🔐 Admin Login</h3>
-<input type="password" id="pass" placeholder="Enter admin password">
-<button class="btn" onclick="login()">Login</button></div>
-
-<div id="panel" style="display:none">
-<h3>Add New Item</h3>
-<input type="file" id="photo" accept="image/*">
-<img id="preview" style="width:100%;border-radius:12px;display:none">
-<input id="itemName" placeholder="Item name e.g. Samsung A14">
-<input id="itemPrice" type="number" placeholder="Price e.g. 15000">
-<select id="itemCategory"><option>Phones</option><option>Shoes</option><option>Clothes</option><option>Electronics</option><option>Other</option></select>
-<textarea id="itemDesc" placeholder="Description e.g. Clean, 128GB"></textarea>
-<button class="btn green" id="addBtn" onclick="addItem()">+ Add Item Online</button>
-<p id="msg" style="font-weight:bold"></p>
-<button class="btn grey" onclick="logout()">Logout</button>
-<h3>Manage Items</h3><div id="adminList"></div>
-</div></section>
-
-<footer>Joseph Resells © 2026<br>0140658039</footer>
 
 <script>
 const ADMIN_PASSWORD="1234";
@@ -79,96 +216,120 @@ const WHATSAPP_NUMBER="254140658039";
 const API="https://tvbnvvcpxwvmxjxrpjqx.supabase.co/rest/v1/items";
 const KEY="sb_publishable_p3k2XcIGdVzWw-zEacyXlw_GiHSzpPF";
 const HEAD={"apikey":KEY,"Content-Type":"application/json","Prefer":"return=representation"};
+const DEFAULT_CATS=["Phones","Shoes","Clothes","Electronics","Other"];
 
-let items=[],photoData="",isAdmin=false;
+let items=[],photoData="",isAdmin=false,activeFilter="All",selectedCategory="Phones";
+let customCats=[];
+try{customCats=JSON.parse(localStorage.getItem("jr_categories")||"[]")}catch(e){}
 const $=id=>document.getElementById(id);
-const esc=t=>(t||'').replace(/</g,'&lt;');
+const esc=t=>String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const money=n=>"KSh "+Number(n||0).toLocaleString();
 
-function toggleMenu(){$("menu").style.display=$("menu").style.display==="block"?"none":"block"}
-function chatJoseph(){location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hi Joseph, I saw your website Joseph Resells")}
-function orderWhatsApp(n,p){location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hi Joseph, I want to order: "+n+" - KSh "+Number(p).toLocaleString()+". Is it available?")}
+function allCategories(){
+  const fromItems=items.map(x=>x.category).filter(Boolean);
+  return [...new Set([...DEFAULT_CATS,...customCats,...fromItems])];
+}
+function saveCategories(){localStorage.setItem("jr_categories",JSON.stringify(customCats))}
+function createCategory(){
+  let name=$("newCategory").value.trim().replace(/\s+/g," ");
+  if(!name)return alert("Type category name first");
+  name=name.charAt(0).toUpperCase()+name.slice(1);
+  if(!allCategories().some(c=>c.toLowerCase()===name.toLowerCase())){
+    customCats.push(name);saveCategories();
+  }
+  selectedCategory=allCategories().find(c=>c.toLowerCase()===name.toLowerCase())||name;
+  $("newCategory").value="";
+  renderCategories();
+  alert("✅ Category ready: "+selectedCategory);
+}
+function selectCategory(name){selectedCategory=name;renderCategories()}
+function setFilter(name){activeFilter=name;render()}
+function renderCategories(){
+  const cats=allCategories();
+  $("filterChips").innerHTML=["All",...cats].map(c=>
+    `<button class="chip ${activeFilter===c?"active":""}" onclick="setFilter('${esc(c).replace(/'/g,"\\'")}')">${c==="All"?"✨ All":esc(c)}</button>`
+  ).join("");
+  $("adminChips").innerHTML=cats.map(c=>
+    `<button class="adminChip ${selectedCategory===c?"active":""}" onclick="selectCategory('${esc(c).replace(/'/g,"\\'")}')">${esc(c)}</button>`
+  ).join("");
+  $("selectedCatText").textContent=selectedCategory;
+  $("statCats").textContent=cats.length;
+}
+
+function openDrawer(){$("drawer").classList.add("open");$("overlay").style.display="block"}
+function closeDrawer(){$("drawer").classList.remove("open");$("overlay").style.display="none"}
+let taps=0,tapTime=0;
+function secretAdmin(){
+  const now=Date.now();if(now-tapTime>2000)taps=0;tapTime=now;taps++;
+  if(taps>=5){taps=0;showPage("admin")}
+}
+function chatJoseph(){location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hi Joseph, I saw your shop Joseph Resells")}
+function orderWhatsApp(n,p){location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hi Joseph, I want to order: "+n+" - "+money(p)+". Is it available?")}
+async function copyNumber(){await navigator.clipboard.writeText("0140658039");alert("✅ Number copied: 0140658039")}
 async function shareShop(){
- const text="🛍️ Joseph Resells - see items & order: "+location.href;
- if(navigator.share)navigator.share({title:"Joseph Resells",text,url:location.href});
- else{await navigator.clipboard.writeText(text);alert("✅ Link copied!")}
+  const url="https://joseemerngy.github.io/Joseph_resellz/";
+  const text="🛍️ Joseph Resells - clean deals in Eldoret: "+url;
+  if(navigator.share)navigator.share({title:"Joseph Resells",text,url});
+  else{await navigator.clipboard.writeText(text);alert("✅ Shop link copied!")}
 }
 function showPage(p){
- $("allPage").style.display=p==="all"?"block":"none";
- $("adminPage").style.display=p==="admin"?"block":"none";
- $("menu").style.display="none";
- if(p==="admin"){isAdmin=false;$("pass").value="";updateAdmin()}
- window.scrollTo(0,0);
+  $("allPage").style.display=p==="all"?"block":"none";
+  $("adminPage").style.display=p==="admin"?"block":"none";
+  $("navHome").classList.toggle("active",p==="all");
+  closeDrawer();
+  if(p==="admin"){isAdmin=false;$("pass").value="";updateAdmin();renderCategories()}
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 function updateAdmin(){$("loginBox").style.display=isAdmin?"none":"block";$("panel").style.display=isAdmin?"block":"none"}
 function login(){
- if($("pass").value===ADMIN_PASSWORD){isAdmin=true;updateAdmin();render();alert("Welcome Joseph")}
- else alert("Wrong password");
+  if($("pass").value===ADMIN_PASSWORD){isAdmin=true;updateAdmin();render();alert("Welcome back Joseph 👑")}
+  else alert("Wrong password");
 }
-function logout(){isAdmin=false;$("pass").value="";updateAdmin();showPage('all')}
+function logout(){isAdmin=false;$("pass").value="";updateAdmin();showPage("all")}
 
-$("photo").onchange=async()=>{if($("photo").files[0]){photoData=await compress($("photo").files[0]);$("preview").src=photoData;$("preview").style.display="block"}};
+$("photo").onchange=async()=>{
+  if($("photo").files[0]){
+    photoData=await compress($("photo").files[0]);
+    $("preview").src=photoData;$("preview").style.display="block";
+  }
+};
 function compress(file){return new Promise(res=>{
- const img=new Image();img.onload=()=>{
-  const c=document.createElement('canvas'),s=Math.min(1,800/img.width);
-  c.width=img.width*s;c.height=img.height*s;
-  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-  res(c.toDataURL('image/jpeg',0.7));
- };img.src=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{
+    const c=document.createElement("canvas"),s=Math.min(1,900/img.width);
+    c.width=img.width*s;c.height=img.height*s;
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    res(c.toDataURL("image/jpeg",0.72));
+  };
+  img.src=URL.createObjectURL(file);
 })}
 
 async function load(){
- try{
-  const r=await fetch(API+"?select=*&order=created_at.desc",{headers:HEAD});
-  if(!r.ok)throw new Error(await r.text());
-  const data=await r.json();
-  items=data.map(i=>{
-   const m=(i.description||'').match(/^\[(.*?)\]\s*(.*)$/s);
-   return {...i,category:m?m[1]:"Other",desc:m?m[2]:(i.description||''),img:i.image};
-  });
-  render();
- }catch(e){$("grid").innerHTML='<div class="empty">❌ '+esc(e.message)+'</div>'}
+  try{
+    const r=await fetch(API+"?select=*&order=created_at.desc",{headers:HEAD});
+    if(!r.ok)throw new Error(await r.text());
+    const data=await r.json();
+    items=data.map(i=>{
+      const m=(i.description||"").match(/^\[(.*?)\]\s*(.*)$/s);
+      return {...i,category:m?m[1]:"Other",desc:m?m[2]:(i.description||""),img:i.image};
+    });
+    render();
+  }catch(e){$("grid").innerHTML='<div class="empty">❌ '+esc(e.message)+'</div>'}
 }
 async function addItem(){
- const n=$("itemName").value.trim(),pr=$("itemPrice").value.trim();
- if(!photoData||!n||!pr)return alert("Add photo, name and price");
- $("addBtn").disabled=true;$("addBtn").textContent="Posting... wait";$("msg").textContent="";
- try{
-  const r=await fetch(API,{method:"POST",headers:HEAD,body:JSON.stringify({
-   name:n,price:Number(pr),image:photoData,
-   description:"["+$("itemCategory").value+"] "+$("itemDesc").value.trim()
-  })});
-  if(!r.ok)throw new Error(await r.text());
-  $("msg").textContent="✅ Posted online for everyone!";
-  $("photo").value=$("itemName").value=$("itemPrice").value=$("itemDesc").value="";
-  photoData="";$("preview").style.display="none";
-  await load();showPage("all");
- }catch(e){$("msg").textContent="❌ Error: "+e.message}
- $("addBtn").disabled=false;$("addBtn").textContent="+ Add Item Online";
+  const n=$("itemName").value.trim(),pr=$("itemPrice").value.trim();
+  if(!photoData||!n||!pr)return alert("Add photo, name and price");
+  $("addBtn").disabled=true;$("addBtn").textContent="Posting... wait ⏳";$("msg").textContent="";
+  try{
+    const r=await fetch(API,{method:"POST",headers:HEAD,body:JSON.stringify({
+      name:n,price:Number(pr),image:photoData,
+      description:"["+selectedCategory+"] "+$("itemDesc").value.trim()
+    })});
+    if(!r.ok)throw new Error(await r.text());
+    $("msg").textContent="✅ Posted online in "+selectedCategory+"!";
+    $("photo").value=$("itemName").value=$("itemPrice").value=$("itemDesc").value="";
+    photoData="";$("preview").style.display="none";
+    await load();
+  }catch(e){$("msg").textContent="❌ Error: "+e.message}
+  $("addBtn").disabled=false;$("addBtn").textContent="🚀 Post Item Online";
 }
-async function toggleSold(id,sold){
- await fetch(API+"?id=eq."+id,{method:"PATCH",headers:HEAD,body:JSON.stringify({sold:!sold})});load();
-}
-async function deleteItem(id){
- if(confirm("Delete this item forever?")){await fetch(API+"?id=eq."+id,{method:"DELETE",headers:HEAD});load()}
-}
-function render(){
- const q=$("search").value.toLowerCase(),cat=$("filter").value;
- const shown=items.filter(x=>(cat==="All"||x.category===cat)&&(x.name+" "+x.desc).toLowerCase().includes(q));
- $("grid").innerHTML=shown.length?shown.map(x=>`
- <div class="card"><img src="${x.img||''}"><div class="info">
- <span class="badge ${x.sold?"sold":"available"}">${x.sold?"SOLD":"AVAILABLE"}</span>
- <h3>${esc(x.name)}</h3><div class="price">KSh ${Number(x.price).toLocaleString()}</div>
- <p>${esc(x.category)}<br>${esc(x.desc)}</p>
- ${x.sold?"":`<button class="wa" onclick="orderWhatsApp('${esc(x.name).replace(/'/g,"")}','${x.price}')">Order on WhatsApp</button>`}
- </div></div>`).join(""):`<div class="empty">No items yet</div>`;
-
- $("adminList").innerHTML=items.map(x=>`
- <div class="card" style="margin-bottom:12px"><img src="${x.img||''}">
- <div class="info"><b>${esc(x.name)}</b> - KSh ${Number(x.price).toLocaleString()}
- <button class="btn ${x.sold?"green":"red"}" onclick="toggleSold('${x.id}',${x.sold})">${x.sold?"Mark Not Sold":"Mark Sold"}</button>
- <button class="btn red" onclick="deleteItem('${x.id}')">Delete Item</button>
- </div></div>`).join("");
-}
-load();setInterval(load,30000);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-</script></body></html>
