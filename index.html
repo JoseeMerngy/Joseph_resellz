@@ -2,6 +2,9 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Joseph Resells</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#171717">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
 *{box-sizing:border-box;font-family:Arial}
 body{margin:0;background:#212121;color:#ececec}
@@ -167,4 +170,5 @@ function render(){
  </div></div>`).join("");
 }
 load();setInterval(load,30000);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script></body></html>
