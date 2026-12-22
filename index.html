@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joseph Resells</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#f4f4f4}
+header{background:#0f0f0f;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+header h1{margin:0;font-size:22px}
+header p{color:#25D366;margin:3px 0;font-size:13px}
+#menuBtn{background:none;border:0;color:#fff;font-size:32px;width:auto;padding:0 5px;margin:0}
+#menu{display:none;background:#111;padding:10px}
+#menu button{width:100%;padding:14px;margin:5px 0;background:#222;color:#fff;border:0;border-radius:8px;text-align:left;font-size:16px}
+.tools{padding:10px;display:flex;gap:8px}
+.tools input,.tools select{padding:12px;border:1px solid #ccc;border-radius:8px;width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002}
+.card img{width:100%;height:170px;object-fit:cover}
+.info{padding:10px}
+.price{color:#128C4A;font-weight:bold;font-size:18px}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;color:#fff;font-size:12px;font-weight:bold}
+.available{background:green}.sold{background:red}
+.wa{background:#25D366;color:#fff;padding:12px;border-radius:8px;font-weight:bold;width:100%;border:0}
+#adminPage{display:none;padding:15px}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:8px;border:1px solid #ccc}
+.btn{width:100%;padding:13px;margin:6px 0;border-radius:8px;background:#111;color:#fff;font-weight:bold;border:0}
+.red{background:red}.green{background:green}.grey{background:#555}
+.empty{text-align:center;padding:40px;color:#777;grid-column:1/-1}
+footer{text-align:center;padding:20px;color:#555}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<h1>Joseph Resells</h1>
+<p>Call / WhatsApp: 0140658039</p>
+</div>
+<button id="menuBtn" onclick="toggleMenu()">☰</button>
+</header>
+
+<nav id="menu">
+<button onclick="showPage('all')">🏠 All Items</button>
+<button onclick="showPage('admin')">🔐 Admin</button>
+<button onclick="chatJoseph()">💬 Chat on WhatsApp</button>
+<button onclick="callJoseph()">📞 Call Joseph: 0140658039</button>
+</nav>
+
+<section id="allPage">
+<div class="tools">
+<input id="search" placeholder="Search item..." oninput="render()">
+<select id="filter" onchange="render()">
+<option value="All">All Categories</option>
+<option>Phones</option><option>Shoes</option>
+<option>Clothes</option><option>Electronics</option><option>Other</option>
+</select>
+</div>
+<div id="grid" class="grid"></div>
+</section>
+
+<section id="adminPage">
+<div id="loginBox">
+<h3>🔐 Admin Login</h3>
+<input type="password" id="pass" placeholder="Enter admin password">
+<button class="btn" onclick="login()">Login</button>
+</div>
+
+<div id="panel" style="display:none">
+<h3>Add New Item</h3>
+<input type="file" id="photo" accept="image/*">
+<input id="itemName" placeholder="Item name e.g. Samsung A14">
+<input id="itemPrice" type="number" placeholder="Price e.g. 15000">
+<select id="itemCategory">
+<option>Phones</option><option>Shoes</option>
+<option>Clothes</option><option>Electronics</option><option>Other</option>
+</select>
+<textarea id="itemDesc" placeholder="Description e.g. Clean, 128GB"></textarea>
+<button class="btn green" onclick="addItem()">+ Add Item</button>
+<button class="btn grey" onclick="logout()">Logout</button>
+<h3>Manage Items</h3>
+<div id="adminList"></div>
+</div>
+</section>
+
+<footer>Joseph Resells © 2026<br>0140658039</footer>
+
+<script>
+const ADMIN_PASSWORD="1234";
+const WHATSAPP_NUMBER="254140658039";
+let items=JSON.parse(localStorage.getItem("joseph_items")||"[]");
+let isAdmin=sessionStorage.getItem("joseph_admin")==="yes";
+const $=id=>document.getElementById(id);
+
+function toggleMenu(){
+ $("menu").style.display=$("menu").style.display==="block"?"none":"block";
+}
+function chatJoseph(){
+ window.location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hi Joseph, I saw your website Joseph Resells");
+}
+function callJoseph(){window.location.href="tel:0140658039"}
+function orderWhatsApp(itemName,itemPrice){
+ const msg="Hi Joseph, I want to order this item: "+itemName+" - KSh "+itemPrice;
+ window.location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent(msg);
+}
+function save(){localStorage.setItem("joseph_items",JSON.stringify(items));render()}
+function showPage(p){
+ $("allPage").style.display=p==="all"?"block":"none";
+ $("adminPage").style.display=p==="admin"?"block":"none";
+ $("menu").style.display="none";
+ updateAdmin();window.scrollTo(0,0);
+}
+function updateAdmin(){
+ $("loginBox").style.display=isAdmin?"none":"block";
+ $("panel").style.display=isAdmin?"block":"none";
+}
+function login(){
+ if($("pass").value===ADMIN_PASSWORD){
+  isAdmin=true;sessionStorage.setItem("joseph_admin","yes");
+  updateAdmin();render();alert("Welcome Joseph");
+ }else alert("Wrong password");
+}
+function logout(){isAdmin=false;sessionStorage.removeItem("joseph_admin");updateAdmin()}
+
+function addItem(){
+ const file=$("photo").files[0];
+ const n=$("itemName").value.trim();
+ const pr=$("itemPrice").value.trim();
+ if(!file||!n||!pr)return alert("Add photo, name and price");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  items.unshift({id:Date.now(),img:reader.result,name:n,price:pr,
+  category:$("itemCategory").value,desc:$("itemDesc").value,sold:false});
+  try{save()}catch(e){items.shift();return alert("Photo too big. Screenshot the photo first, then use the screenshot.")}
+  $("photo").value=$("itemName").value=$("itemPrice").value=$("itemDesc").value="";
+  alert("Item added successfully");showPage("all");
+ };
+ reader.readAsDataURL(file);
+}
+function toggleSold(id){const x=items.find(i=>i.id===id);x.sold=!x.sold;save()}
+function deleteItem(id){
+ if(confirm("Delete this item forever?")){items=items.filter(i=>i.id!==id);save()}
+}
+function render(){
+ const q=$("search").value.toLowerCase(),cat=$("filter").value;
+ const shown=items.filter(x=>(cat==="All"||x.category===cat)&&x.name.toLowerCase().includes(q));
+ $("grid").innerHTML=shown.length?shown.map(x=>`
+ <div class="card"><img src="${x.img}"><div class="info">
+ <span class="badge ${x.sold?"sold":"available"}">${x.sold?"SOLD":"AVAILABLE"}</span>
+ <h3>${x.name}</h3><div class="price">KSh ${Number(x.price).toLocaleString()}</div>
+ <p>${x.category}<br>${x.desc||""}</p>
+ ${x.sold?"":`<button class="wa" onclick="orderWhatsApp('${x.name.replace(/'/g,"")}','${x.price}')">Order on WhatsApp</button>`}
+ </div></div>`).join(""):`<div class="empty">No items yet</div>`;
+
+ $("adminList").innerHTML=items.map(x=>`
+ <div class="card" style="margin-bottom:12px"><img src="${x.img}">
+ <div class="info"><b>${x.name}</b> - KSh ${Number(x.price).toLocaleString()}
+ <button class="btn ${x.sold?"green":"red"}" onclick="toggleSold(${x.id})">${x.sold?"Mark Not Sold":"Mark Sold"}</button>
+ <button class="btn red" onclick="deleteItem(${x.id})">Delete Item</button>
+ </div></div>`).join("");
+}
+render();updateAdmin();
+</script>
+</body>
+</html>
