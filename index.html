@@ -333,3 +333,73 @@ async function addItem(){
   }catch(e){$("msg").textContent="❌ Error: "+e.message}
   $("addBtn").disabled=false;$("addBtn").textContent="🚀 Post Item Online";
 }
+async function toggleSold(id,sold){
+  await fetch(API+"?id=eq."+id,{method:"PATCH",headers:HEAD,body:JSON.stringify({sold:!sold})});load();
+}
+async function deleteItem(id){
+  if(confirm("Delete this item forever?")){
+    await fetch(API+"?id=eq."+id,{method:"DELETE",headers:HEAD});load();
+  }
+}
+function render(){
+  renderCategories();
+  const q=($("search").value||"").toLowerCase();
+  const shown=items.filter(x=>
+    (activeFilter==="All"||x.category===activeFilter) &&
+    (x.name+" "+x.desc+" "+x.category).toLowerCase().includes(q)
+  );
+  $("statTotal").textContent=items.length;
+  $("statAvailable").textContent=items.filter(x=>!x.sold).length;
+  $("resultCount").textContent=shown.length+" item"+(shown.length===1?"":"s");
+  $("aTotal").textContent=items.length;
+  $("aAvailable").textContent=items.filter(x=>!x.sold).length;
+  $("aSold").textContent=items.filter(x=>x.sold).length;
+  $("aValue").textContent=money(items.filter(x=>!x.sold).reduce((s,x)=>s+Number(x.price||0),0));
+
+  $("grid").innerHTML=shown.length?shown.map(x=>`
+    <article class="card">
+      <div class="cardImg">
+        <img src="${x.img||""}" loading="lazy">
+        <span class="badge ${x.sold?"sold":"available"}">${x.sold?"SOLD":"AVAILABLE"}</span>
+        <span class="catTag">${esc(x.category)}</span>
+      </div>
+      <div class="info">
+        <h3>${esc(x.name)}</h3>
+        <div class="price">${money(x.price)}</div>
+        <p class="desc">${esc(x.desc)||"Clean item. Chat Joseph for details."}</p>
+        ${x.sold
+          ? `<button class="soldBtn">Sold Out</button>`
+          : `<button class="wa" onclick="orderWhatsApp('${esc(x.name).replace(/'/g,"")}','${x.price}')">💬 Order on WhatsApp</button>`}
+      </div>
+    </article>`).join("")
+  : `<div class="empty">😕 No items here yet.<br>Try another category or search.</div>`;
+
+  $("adminList").innerHTML=items.length?items.map(x=>`
+    <div class="manageCard">
+      <img src="${x.img||""}">
+      <div style="flex:1;min-width:0">
+        <h4>${esc(x.name)}</h4>
+        <p>${money(x.price)} • ${esc(x.category)} • ${x.sold?"SOLD":"Available"}</p>
+        <div class="manageBtns">
+          <button class="${x.sold?"green":"grey"}" onclick="toggleSold('${x.id}',${x.sold})">${x.sold?"↩ Unsold":"✓ Sold"}</button>
+          <button class="red" onclick="deleteItem('${x.id}')">🗑 Delete</button>
+        </div>
+      </div>
+    </div>`).join("")
+  : `<p>No items posted yet.</p>`;
+}
+
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();installPrompt=e;$("installBtn").style.display="block";
+});
+async function installApp(){
+  if(!installPrompt)return alert("Tap Chrome ⋮ then Install app");
+  installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installBtn").style.display="none";
+}
+
+renderCategories();
+load();setInterval(load,30000);
+if(location.search.includes("jr8472x9"))showPage("admin");
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
