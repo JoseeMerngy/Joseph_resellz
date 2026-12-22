@@ -1,167 +1,163 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Joseph Resells</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#f4f4f4}
-header{background:#0f0f0f;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-header h1{margin:0;font-size:22px}
-header p{color:#25D366;margin:3px 0;font-size:13px}
+body{margin:0;background:#212121;color:#ececec}
+header{background:#171717;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid #333}
+header h1{margin:0;font-size:22px}header p{color:#25D366;margin:3px 0;font-size:13px}
 #menuBtn{background:none;border:0;color:#fff;font-size:32px;width:auto;padding:0 5px;margin:0}
-#menu{display:none;background:#111;padding:10px}
-#menu button{width:100%;padding:14px;margin:5px 0;background:#222;color:#fff;border:0;border-radius:8px;text-align:left;font-size:16px}
+#menu{display:none;background:#171717;padding:10px}
+#menu button{width:100%;padding:14px;margin:5px 0;background:#2f2f2f;color:#fff;border:0;border-radius:10px;text-align:left;font-size:16px}
 .tools{padding:10px;display:flex;gap:8px}
-.tools input,.tools select{padding:12px;border:1px solid #ccc;border-radius:8px;width:100%}
+.tools input,.tools select{padding:12px;border:1px solid #444;border-radius:10px;width:100%;background:#2f2f2f;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
-.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002}
-.card img{width:100%;height:170px;object-fit:cover}
-.info{padding:10px}
-.price{color:#128C4A;font-weight:bold;font-size:18px}
+.card{background:#2f2f2f;border:1px solid #3a3a3a;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #0006}
+.card img{width:100%;height:170px;object-fit:cover;background:#171717}
+.info{padding:10px}.info h3{margin:8px 0 4px}
+.price{color:#25D366;font-weight:bold;font-size:18px}
 .badge{display:inline-block;padding:4px 8px;border-radius:20px;color:#fff;font-size:12px;font-weight:bold}
-.available{background:green}.sold{background:red}
-.wa{background:#25D366;color:#fff;padding:12px;border-radius:8px;font-weight:bold;width:100%;border:0}
+.available{background:#128C4A}.sold{background:#e53935}
+.wa{background:#25D366;color:#fff;padding:12px;border-radius:10px;font-weight:bold;width:100%;border:0}
 #adminPage{display:none;padding:15px}
-input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:8px;border:1px solid #ccc}
-.btn{width:100%;padding:13px;margin:6px 0;border-radius:8px;background:#111;color:#fff;font-weight:bold;border:0}
-.red{background:red}.green{background:green}.grey{background:#555}
-.empty{text-align:center;padding:40px;color:#777;grid-column:1/-1}
-footer{text-align:center;padding:20px;color:#555}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#2f2f2f;color:#fff;font-size:16px}
+.btn{width:100%;padding:13px;margin:6px 0;border-radius:10px;background:#ececec;color:#111;font-weight:bold;border:0}
+.red{background:#e53935;color:#fff}.green{background:#128C4A;color:#fff}.grey{background:#444;color:#fff}
+.empty{text-align:center;padding:40px;color:#aaa;grid-column:1/-1}
+footer{text-align:center;padding:20px;color:#aaa}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
-</style>
-</head>
-<body>
+</style></head><body>
 
-<header>
-<div>
-<h1>Joseph Resells</h1>
-<p>Call / WhatsApp: 0140658039</p>
-</div>
-<button id="menuBtn" onclick="toggleMenu()">☰</button>
-</header>
+<header><div><h1>Joseph Resells</h1><p>Call / WhatsApp: 0140658039</p></div>
+<button id="menuBtn" onclick="toggleMenu()">☰</button></header>
 
 <nav id="menu">
 <button onclick="showPage('all')">🏠 All Items</button>
 <button onclick="showPage('admin')">🔐 Admin</button>
 <button onclick="chatJoseph()">💬 Chat on WhatsApp</button>
-<button onclick="callJoseph()">📞 Call Joseph: 0140658039</button>
+<button onclick="location.href='tel:0140658039'">📞 Call Joseph: 0140658039</button>
+<button onclick="shareShop()">📤 Share Shop Link</button>
 </nav>
 
 <section id="allPage">
 <div class="tools">
 <input id="search" placeholder="Search item..." oninput="render()">
 <select id="filter" onchange="render()">
-<option value="All">All Categories</option>
-<option>Phones</option><option>Shoes</option>
+<option value="All">All Categories</option><option>Phones</option><option>Shoes</option>
 <option>Clothes</option><option>Electronics</option><option>Other</option>
-</select>
-</div>
-<div id="grid" class="grid"></div>
+</select></div>
+<div id="grid" class="grid"><div class="empty">Loading items online...</div></div>
 </section>
 
 <section id="adminPage">
-<div id="loginBox">
-<h3>🔐 Admin Login</h3>
+<div id="loginBox"><h3>🔐 Admin Login</h3>
 <input type="password" id="pass" placeholder="Enter admin password">
-<button class="btn" onclick="login()">Login</button>
-</div>
+<button class="btn" onclick="login()">Login</button></div>
 
 <div id="panel" style="display:none">
 <h3>Add New Item</h3>
 <input type="file" id="photo" accept="image/*">
+<img id="preview" style="width:100%;border-radius:12px;display:none">
 <input id="itemName" placeholder="Item name e.g. Samsung A14">
 <input id="itemPrice" type="number" placeholder="Price e.g. 15000">
-<select id="itemCategory">
-<option>Phones</option><option>Shoes</option>
-<option>Clothes</option><option>Electronics</option><option>Other</option>
-</select>
+<select id="itemCategory"><option>Phones</option><option>Shoes</option><option>Clothes</option><option>Electronics</option><option>Other</option></select>
 <textarea id="itemDesc" placeholder="Description e.g. Clean, 128GB"></textarea>
-<button class="btn green" onclick="addItem()">+ Add Item</button>
+<button class="btn green" id="addBtn" onclick="addItem()">+ Add Item Online</button>
+<p id="msg" style="font-weight:bold"></p>
 <button class="btn grey" onclick="logout()">Logout</button>
-<h3>Manage Items</h3>
-<div id="adminList"></div>
-</div>
-</section>
+<h3>Manage Items</h3><div id="adminList"></div>
+</div></section>
 
 <footer>Joseph Resells © 2026<br>0140658039</footer>
 
 <script>
 const ADMIN_PASSWORD="1234";
 const WHATSAPP_NUMBER="254140658039";
-let items=JSON.parse(localStorage.getItem("joseph_items")||"[]");
+const db=supabase.createClient(
+"https://tvbnvvcpxwmxjrpjqx.supabase.co",
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2Ym52dmNweHd2bXhqeHJwanF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NzE0MDIsImV4cCI6MjExMzU0NzQwMn0.pGWMlGGIFonnBFTSMEEh3FgwvHQ8Vc_2Y0jN5B6k89Y"
+);
+let items=[],photoData="";
 let isAdmin=sessionStorage.getItem("joseph_admin")==="yes";
 const $=id=>document.getElementById(id);
+const esc=t=>(t||'').replace(/</g,'&lt;');
 
-function toggleMenu(){
- $("menu").style.display=$("menu").style.display==="block"?"none":"block";
+function toggleMenu(){$("menu").style.display=$("menu").style.display==="block"?"none":"block"}
+function chatJoseph(){location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hi Joseph, I saw your website Joseph Resells")}
+function orderWhatsApp(n,p){location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hi Joseph, I want to order: "+n+" - KSh "+Number(p).toLocaleString()+". Is it available?")}
+async function shareShop(){
+ const text="🛍️ Joseph Resells - see items & order: "+location.href;
+ if(navigator.share)navigator.share({title:"Joseph Resells",text,url:location.href});
+ else{await navigator.clipboard.writeText(text);alert("✅ Link copied! Paste on WhatsApp Status")}
 }
-function chatJoseph(){
- window.location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hi Joseph, I saw your website Joseph Resells");
-}
-function callJoseph(){window.location.href="tel:0140658039"}
-function orderWhatsApp(itemName,itemPrice){
- const msg="Hi Joseph, I want to order this item: "+itemName+" - KSh "+itemPrice;
- window.location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent(msg);
-}
-function save(){localStorage.setItem("joseph_items",JSON.stringify(items));render()}
 function showPage(p){
  $("allPage").style.display=p==="all"?"block":"none";
  $("adminPage").style.display=p==="admin"?"block":"none";
- $("menu").style.display="none";
- updateAdmin();window.scrollTo(0,0);
+ $("menu").style.display="none";updateAdmin();window.scrollTo(0,0);
 }
-function updateAdmin(){
- $("loginBox").style.display=isAdmin?"none":"block";
- $("panel").style.display=isAdmin?"block":"none";
-}
+function updateAdmin(){$("loginBox").style.display=isAdmin?"none":"block";$("panel").style.display=isAdmin?"block":"none"}
 function login(){
- if($("pass").value===ADMIN_PASSWORD){
-  isAdmin=true;sessionStorage.setItem("joseph_admin","yes");
-  updateAdmin();render();alert("Welcome Joseph");
- }else alert("Wrong password");
+ if($("pass").value===ADMIN_PASSWORD){isAdmin=true;sessionStorage.setItem("joseph_admin","yes");updateAdmin();render();alert("Welcome Joseph")}
+ else alert("Wrong password");
 }
 function logout(){isAdmin=false;sessionStorage.removeItem("joseph_admin");updateAdmin()}
 
-function addItem(){
- const file=$("photo").files[0];
- const n=$("itemName").value.trim();
- const pr=$("itemPrice").value.trim();
- if(!file||!n||!pr)return alert("Add photo, name and price");
- const reader=new FileReader();
- reader.onload=()=>{
-  items.unshift({id:Date.now(),img:reader.result,name:n,price:pr,
-  category:$("itemCategory").value,desc:$("itemDesc").value,sold:false});
-  try{save()}catch(e){items.shift();return alert("Photo too big. Screenshot the photo first, then use the screenshot.")}
-  $("photo").value=$("itemName").value=$("itemPrice").value=$("itemDesc").value="";
-  alert("Item added successfully");showPage("all");
- };
- reader.readAsDataURL(file);
+$("photo").onchange=async()=>{if($("photo").files[0]){photoData=await compress($("photo").files[0]);$("preview").src=photoData;$("preview").style.display="block"}};
+function compress(file){return new Promise(res=>{
+ const img=new Image();img.onload=()=>{
+  const c=document.createElement('canvas'),s=Math.min(1,900/img.width);
+  c.width=img.width*s;c.height=img.height*s;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  res(c.toDataURL('image/jpeg',0.75));
+ };img.src=URL.createObjectURL(file);
+})}
+
+async function load(){
+ const {data,error}=await db.from('items').select('*').order('created_at',{ascending:false});
+ if(error){$("grid").innerHTML='<div class="empty">❌ '+error.message+'</div>';return}
+ items=data.map(i=>{
+  const m=(i.description||'').match(/^\[(.*?)\]\s*(.*)$/s);
+  return {...i,category:m?m[1]:"Other",desc:m?m[2]:(i.description||''),img:i.image};
+ });
+ render();
 }
-function toggleSold(id){const x=items.find(i=>i.id===id);x.sold=!x.sold;save()}
-function deleteItem(id){
- if(confirm("Delete this item forever?")){items=items.filter(i=>i.id!==id);save()}
+async function addItem(){
+ const n=$("itemName").value.trim(),pr=$("itemPrice").value.trim();
+ if(!photoData||!n||!pr)return alert("Add photo, name and price");
+ $("addBtn").disabled=true;$("addBtn").textContent="Posting online... wait";
+ const {error}=await db.from('items').insert({
+  name:n,price:Number(pr),image:photoData,
+  description:"["+$("itemCategory").value+"] "+$("itemDesc").value.trim()
+ });
+ $("addBtn").disabled=false;$("addBtn").textContent="+ Add Item Online";
+ if(error)return $("msg").textContent="❌ Error: "+error.message;
+ $("msg").textContent="✅ Posted online for everyone!";
+ $("photo").value=$("itemName").value=$("itemPrice").value=$("itemDesc").value="";
+ photoData="";$("preview").style.display="none";
+ await load();showPage("all");
 }
+async function toggleSold(id,sold){await db.from('items').update({sold:!sold}).eq('id',id);load()}
+async function deleteItem(id){if(confirm("Delete this item forever?")){await db.from('items').delete().eq('id',id);load()}}
+
 function render(){
  const q=$("search").value.toLowerCase(),cat=$("filter").value;
- const shown=items.filter(x=>(cat==="All"||x.category===cat)&&x.name.toLowerCase().includes(q));
+ const shown=items.filter(x=>(cat==="All"||x.category===cat)&&(x.name+" "+x.desc).toLowerCase().includes(q));
  $("grid").innerHTML=shown.length?shown.map(x=>`
- <div class="card"><img src="${x.img}"><div class="info">
+ <div class="card"><img src="${x.img||''}"><div class="info">
  <span class="badge ${x.sold?"sold":"available"}">${x.sold?"SOLD":"AVAILABLE"}</span>
- <h3>${x.name}</h3><div class="price">KSh ${Number(x.price).toLocaleString()}</div>
- <p>${x.category}<br>${x.desc||""}</p>
- ${x.sold?"":`<button class="wa" onclick="orderWhatsApp('${x.name.replace(/'/g,"")}','${x.price}')">Order on WhatsApp</button>`}
+ <h3>${esc(x.name)}</h3><div class="price">KSh ${Number(x.price).toLocaleString()}</div>
+ <p>${esc(x.category)}<br>${esc(x.desc)}</p>
+ ${x.sold?"":`<button class="wa" onclick="orderWhatsApp('${esc(x.name).replace(/'/g,"")}','${x.price}')">Order on WhatsApp</button>`}
  </div></div>`).join(""):`<div class="empty">No items yet</div>`;
 
  $("adminList").innerHTML=items.map(x=>`
- <div class="card" style="margin-bottom:12px"><img src="${x.img}">
- <div class="info"><b>${x.name}</b> - KSh ${Number(x.price).toLocaleString()}
- <button class="btn ${x.sold?"green":"red"}" onclick="toggleSold(${x.id})">${x.sold?"Mark Not Sold":"Mark Sold"}</button>
- <button class="btn red" onclick="deleteItem(${x.id})">Delete Item</button>
+ <div class="card" style="margin-bottom:12px"><img src="${x.img||''}">
+ <div class="info"><b>${esc(x.name)}</b> - KSh ${Number(x.price).toLocaleString()}
+ <button class="btn ${x.sold?"green":"red"}" onclick="toggleSold('${x.id}',${x.sold})">${x.sold?"Mark Not Sold":"Mark Sold"}</button>
+ <button class="btn red" onclick="deleteItem('${x.id}')">Delete Item</button>
  </div></div>`).join("");
 }
-render();updateAdmin();
-</script>
-</body>
-</html>
+load();updateAdmin();setInterval(load,30000);
+</script></body></html>
