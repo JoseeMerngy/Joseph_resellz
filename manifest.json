@@ -1,12 +1,17 @@
 {
   "name": "Joseph Resells",
   "short_name": "Joseph Resells",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "./index.html",
+  "scope": "./index.html",
   "display": "standalone",
-  "background_color": "#212121",
-  "theme_color": "#171717",
+  "background_color": "#080808",
+  "theme_color": "#080808",
   "icons": [
-    {"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
