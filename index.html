@@ -1,65 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Joseph Resells</title>
-<meta name="theme-color" content="#080808">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Joseph Resells</title><meta name="theme-color" content="#080808">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=2">
-</head>
-<body>
-<div id="overlay" onclick="closeDrawer()"></div>
-<aside id="drawer">
-<div class="drawerTop"><img src="icon.png"><div><h2>Joseph Resells</h2><p>● Online in Matanomane</p></div><button class="close" onclick="closeDrawer()">✕</button></div>
-<div class="label">SHOP</div>
-<button class="drawerBtn" onclick="showPage('all')"><span>⌂</span><div>Home<small>See all items</small></div></button>
-<button class="drawerBtn" onclick="closeDrawer();document.getElementById('search').focus()"><span>⌕</span><div>Search<small>Find an item</small></div></button>
-<button class="drawerBtn" onclick="shareShop()"><span>↗</span><div>Share Shop<small>Send link to friends</small></div></button>
-<div class="label">CONTACT JOSEPH</div>
-<button class="drawerBtn greenBtn" onclick="chatJoseph()"><span>◉</span><div>WhatsApp Joseph<small>Fast replies</small></div></button>
-<button class="drawerBtn" onclick="location.href='tel:+254140658039'"><span>☎</span><div>Call Joseph<small>0140 658 039</small></div></button>
-<button class="drawerBtn" onclick="copyNumber()"><span>⧉</span><div>Copy Number<small>0140658039</small></div></button>
-</aside>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css?v=5">
+</head><body>
 <header>
 <button class="burger" onclick="openDrawer()">☰</button>
-<div class="logo" onclick="secretAdmin()"><img src="icon.png"><div><h1>Joseph Resells</h1><p>● Eldoret • Open</p></div></div>
+<div class="logo"><img src="icon.png"><div><h1>Joseph Resells</h1><p>● Open for orders</p></div></div>
 <button id="installBtn" onclick="installApp()">Install</button>
 </header>
-<main id="allPage">
-<section class="hero"><small>JOSEPH RESELLS • ELDORET</small><h2>Clean deals.<br>Real prices.</h2><p>Phones, shoes, clothes and more. Tap order and chat Joseph directly on WhatsApp.</p><div class="heroRow"><button class="primary" onclick="chatJoseph()">Chat Joseph</button><button class="dark" onclick="shareShop()">Share Shop</button></div></section>
-<section class="stats"><div class="stat"><b id="statTotal">0</b><span>ITEMS</span></div><div class="stat"><b id="statAvailable">0</b><span>AVAILABLE</span></div><div class="stat"><b id="statCats">5</b><span>CATEGORIES</span></div></section>
-<div class="searchWrap"><input id="search" placeholder="⌕ Search phones, shoes..." oninput="render()"></div>
+<div id="overlay" onclick="closeDrawer()"></div>
+<aside id="drawer">
+<div class="drawerTop"><img src="icon.png"><div><h2>Joseph Resells</h2><p>● Open for orders</p></div><button class="close" onclick="closeDrawer()">✕</button></div>
+<div class="label">MENU</div>
+<button class="drawerBtn" onclick="showAll()"><span>🏠</span><div>All Items<small>See everything</small></div></button>
+<button class="drawerBtn greenBtn" onclick="chatJoseph()"><span>💬</span><div>Chat Joseph<small>WhatsApp</small></div></button>
+<button class="drawerBtn" onclick="shareShop()"><span>🔗</span><div>Share Shop<small>Send to friends</small></div></button>
+<div class="label">CATEGORIES</div><div id="drawerCats"></div>
+</aside>
+<main>
+<section class="hero"><small>JOSEPH RESELLS</small><h2>Clean deals.<br>Fast delivery.</h2><p>Tap an item to see full photo, choose pieces, reserve for 30 minutes. Pay 50% deposit, balance on delivery.</p>
+<div class="heroRow"><button class="primary" onclick="chatJoseph()">Chat on WhatsApp</button><button class="dark" onclick="shareShop()">Share Shop</button></div></section>
+<section class="stats">
+<div class="stat"><b id="statTotal">0</b><span>ITEMS</span></div>
+<div class="stat"><b id="statAvailable">0</b><span>AVAILABLE</span></div>
+<div class="stat"><b id="statCats">0</b><span>CATEGORIES</span></div>
+</section>
+<div class="searchWrap"><input id="search" placeholder="Search items..." oninput="render()"></div>
 <div class="chips" id="filterChips"></div>
-<div class="sectionTitle"><h3>Available deals</h3><span id="resultCount"></span></div>
-<section class="grid" id="grid"><div class="empty">Loading items...</div></section>
-<footer>Joseph Resells • Matanomane<br>Call / WhatsApp: 0140 658 039</footer>
+<div class="sectionTitle"><h3>Shop</h3><span id="resultCount"></span></div>
+<section class="grid" id="grid"></section>
+<footer>Joseph Resells • Pay 50% deposit, balance on delivery</footer>
 </main>
-<main id="adminPage">
-<section class="adminHero"><small>PRIVATE ADMIN</small><h2>Joseph Control</h2><p>Post items, create categories, mark sold.</p></section>
-<section class="panel" id="loginBox"><h3>Admin Login</h3><p>Joseph only.</p><input class="field" id="pass" type="password" inputmode="numeric" placeholder="Password"><button class="btn white" onclick="login()">Unlock Admin</button><button class="btn grey" onclick="showPage('all')">Back to Shop</button></section>
-<div id="panel" style="display:none">
-<section class="adminStats"><div class="adminStat"><b id="aTotal">0</b><span>TOTAL ITEMS</span></div><div class="adminStat"><b id="aAvailable">0</b><span>AVAILABLE</span></div><div class="adminStat"><b id="aSold">0</b><span>SOLD</span></div><div class="adminStat"><b id="aValue">KSh 0</b><span>SHOP VALUE</span></div></section>
-<section class="panel"><h3>Post New Item</h3>
-<label class="upload">＋ Tap to add photo<input id="photo" type="file" accept="image/*" hidden></label>
-<img id="preview">
-<input class="field" id="itemName" placeholder="Item name e.g. iPhone 11">
-<input class="field" id="itemPrice" type="number" placeholder="Price e.g. 18000">
-<textarea class="field" id="itemDesc" placeholder="Condition, size, storage..."></textarea>
-<h4>Choose Category</h4><div class="adminChips" id="adminChips"></div>
-<div class="selectedCat">Posting in: <span id="selectedCatText">Phones</span></div>
-<h4>Create New Category</h4>
-<div class="catCreate"><input class="field" id="newCategory" placeholder="e.g. Watches"><button class="btn white" onclick="createCategory()">+ Create</button></div>
-<button class="btn green" id="addBtn" onclick="addItem()">Post Item Online</button>
-<p id="msg"></p></section>
-<section class="panel"><h3>Manage Items</h3><div id="adminList"></div></section>
-<button class="btn grey" onclick="showPage('all')">View Shop</button>
-<button class="btn red" onclick="logout()">Logout</button>
-</div>
-</main>
-<nav class="bottomNav"><button class="active" onclick="showPage('all')"><b>⌂</b>Shop</button><button onclick="document.getElementById('search').focus()"><b>⌕</b>Search</button><button onclick="chatJoseph()"><b>◉</b>WhatsApp</button></nav>
-<script src="app.js?v=2"></script>
-</body>
-</html>
+<div id="modal" style="display:none">
+<div class="modalBox">
+<button class="modalClose" onclick="closeModal()">✕</button>
+<img id="mImg"><div class="modalBody">
+<span class="catTag2" id="mCat"></span>
+<h2 id="mName"></h2><div class="price" id="mPrice"></div>
+<p class="desc" id="mDesc"></p>
+<div class="stockBox" id="mStock"></div>
+<h4>How many pieces?</h4>
+<div class="qtyRow"><button onclick="changeQty(-1)">−</button><b id="mQty">1</b><button onclick="changeQty(1)">＋</button></div>
+<div class="payBox" id="mPay"></div>
+<button class="wa" id="reserveBtn" onclick="reserveItem()">Reserve for 30 Minutes</button>
+<p class="smallNote">Reserve first, then WhatsApp opens with your order and deposit amount.</p>
+</div></div></div>
+<nav class="bottomNav">
+<button class="active" onclick="showAll()"><b>🏠</b>Home</button>
+<button onclick="chatJoseph()"><b>💬</b>WhatsApp</button>
+<button onclick="shareShop()"><b>🔗</b>Share</button>
+</nav>
+<script src="app.js?v=5"></script>
+</body></html>
