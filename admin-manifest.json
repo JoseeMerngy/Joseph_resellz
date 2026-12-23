@@ -2,7 +2,7 @@
   "name": "Joseph Admin",
   "short_name": "Joseph Admin",
   "start_url": "./admin.html",
-  "scope": "./",
+  "scope": "./admin.html",
   "display": "standalone",
   "background_color": "#080808",
   "theme_color": "#080808",
