@@ -35,13 +35,16 @@ function openDrawer(){$("drawer").classList.add("open");$("overlay").style.displ
 function closeDrawer(){$("drawer").classList.remove("open");$("overlay").style.display="none"}
 function chatJoseph(){location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hi Joseph, I saw your shop Joseph Resells")}
 async function shareShop(){const u="https://joseemerngy.github.io/Joseph_resellz/";if(navigator.share)navigator.share({title:"Joseph Resells",text:"Joseph Resells: "+u,url:u});else{await navigator.clipboard.writeText(u);alert("Link copied")}}
+let loading=false;
 async function load(){
+ if(loading)return;loading=true;
  try{
   const r=await fetch(API+"?select=*&order=created_at.desc",{headers:HEAD});
   if(!r.ok)throw new Error(await r.text());
   items=(await r.json()).map(parseItem);render();
   if(current){const fresh=items.find(x=>x.id==current.id);if(fresh){current=fresh;updateModal()}}
- }catch(e){$("grid").innerHTML='<div class="empty">Error loading items. Refresh.</div>'}
+ }catch(e){if(!items.length)$("grid").innerHTML='<div class="empty">Error loading items. Refresh.</div>'}
+ loading=false;
 }
 function render(){
  renderCategories();
@@ -89,4 +92,4 @@ async function reserveItem(){
 let installPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").style.display="block"});
 async function installApp(){if(!installPrompt)return alert("Tap Chrome menu then Install app");installPrompt.prompt();await installPrompt.userChoice}
-document.addEventListener("DOMContentLoaded",()=>{load();setInterval(load,20000);if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")});
+document.addEventListener("DOMContentLoaded",()=>{load();setInterval(load,2000);if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")});
