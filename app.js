@@ -2,11 +2,10 @@ const WHATSAPP_NUMBER="254140658039";
 const API="https://tvbnvvcpxwvmxjxrpjqx.supabase.co/rest/v1/items";
 const KEY="sb_publishable_p3k2XcIGdVzWw-zEacyXlw_GiHSzpPF";
 const HEAD={"apikey":KEY,"Content-Type":"application/json","Prefer":"return=representation"};
-const DEFAULT_CATS=["Phones","Shoes","Clothes","Electronics","Other"];
 let items=[],activeFilter="All",current=null,qty=1;
 const $=id=>document.getElementById(id);
 const esc=t=>String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
-const money=n=>"KSh "+Number(n||0).toLocaleString();
+const money=n=>"R "+Number(n||0).toLocaleString();
 function parseItem(i){
  let raw=i.description||"",meta={stock:1,rq:0,ru:0};
  const mm=raw.match(/\[\[JR:(\{.*?\})\]\]/s);
@@ -22,19 +21,20 @@ function statusOf(x){
  if(availableQty(x)<=0)return{t:"RESERVED "+minsLeft(x)+"m",c:"reserved"};
  return{t:availableQty(x)+" REMAINING",c:"available"};
 }
-function allCategories(){return [...new Set([...DEFAULT_CATS,...items.map(x=>x.category).filter(Boolean)])]}
+function allCategories(){return [...new Set(items.map(x=>x.category).filter(Boolean))]}
 function setFilter(n){activeFilter=n;render();closeDrawer()}
 function showAll(){activeFilter="All";render();closeDrawer();window.scrollTo(0,0)}
 function renderCategories(){
  const cats=allCategories();
+ if(activeFilter!=="All"&&!cats.includes(activeFilter))activeFilter="All";
  $("filterChips").innerHTML=["All",...cats].map(c=>'<button class="chip '+(activeFilter===c?"active":"")+'" onclick="setFilter(this.dataset.c)" data-c="'+esc(c)+'">'+esc(c)+"</button>").join("");
  $("drawerCats").innerHTML=cats.map(c=>'<button class="drawerBtn" onclick="setFilter(this.dataset.c)" data-c="'+esc(c)+'"><span>📦</span><div>'+esc(c)+"</div></button>").join("");
  $("statCats").textContent=cats.length;
 }
 function openDrawer(){$("drawer").classList.add("open");$("overlay").style.display="block"}
 function closeDrawer(){$("drawer").classList.remove("open");$("overlay").style.display="none"}
-function chatJoseph(){location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hi Joseph, I saw your shop Joseph Resells")}
-async function shareShop(){const u="https://joseemerngy.github.io/Joseph_resellz/";if(navigator.share)navigator.share({title:"Joseph Resells",text:"Joseph Resells: "+u,url:u});else{await navigator.clipboard.writeText(u);alert("Link copied")}}
+function chatJoseph(){location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hi Jake, I saw your shop Supplier Jake")}
+async function shareShop(){const u=location.href;if(navigator.share)navigator.share({title:"Supplier Jake",text:"Supplier Jake: "+u,url:u});else{await navigator.clipboard.writeText(u);alert("Link copied")}}
 let loading=false;
 async function load(){
  if(loading)return;loading=true;
@@ -62,11 +62,11 @@ function updateModal(){
  if(!current)return;const x=current,avail=availableQty(x),s=statusOf(x);
  if(qty>avail)qty=Math.max(1,avail);
  $("mImg").src=x.img||"";$("mCat").textContent=x.category;$("mName").textContent=x.name;
- $("mPrice").textContent=money(x.price)+" each";$("mDesc").textContent=x.desc||"Clean item. Chat Joseph for details.";
+ $("mPrice").textContent=money(x.price)+" each";$("mDesc").textContent=x.desc||"Clean item. Chat Jake for details.";
  $("mStock").innerHTML=x.sold?"❌ SOLD":avail>0?"✅ <b>"+avail+" pieces remaining</b>"+(reservedQty(x)?"<br>⏳ "+reservedQty(x)+" reserved for "+minsLeft(x)+" more minutes":""):"⏳ <b>RESERVED</b> — back in "+minsLeft(x)+" minutes if not paid";
  $("mQty").textContent=qty;
  const total=Number(x.price)*qty,deposit=Math.ceil(total/2),balance=total-deposit;
- $("mPay").innerHTML="Total: <b>"+money(total)+"</b><br>Pay deposit now (50%): <b style='color:#25D366'>"+money(deposit)+"</b><br>Balance on delivery: <b>"+money(balance)+"</b>";
+ $("mPay").innerHTML="Total: <b>"+money(total)+"</b><br>Pay deposit now (50%): <b style='color:#00AAFF'>"+money(deposit)+"</b><br>Balance on delivery: <b>"+money(balance)+"</b>";
  const btn=$("reserveBtn");
  btn.disabled=!(avail>0&&!x.sold);
  btn.textContent=x.sold?"Sold Out":avail>0?"Reserve "+qty+" Piece"+(qty>1?"s":"")+" for 30 Minutes":"Reserved — Try Later";
@@ -84,7 +84,7 @@ async function reserveItem(){
   const p=await fetch(API+"?id=eq."+fresh.id,{method:"PATCH",headers:HEAD,body:JSON.stringify({description})});
   if(!p.ok)throw new Error(await p.text());
   const total=Number(fresh.price)*qty,deposit=Math.ceil(total/2),balance=total-deposit;
-  const msg="Hi Joseph, I reserved: "+fresh.name+"\nPieces: "+qty+"\nPrice each: "+money(fresh.price)+"\nTotal: "+money(total)+"\nDeposit to pay now (50%): "+money(deposit)+"\nBalance on delivery: "+money(balance)+"\nReserved for 30 minutes. Please confirm payment details.";
+  const msg="Hi Jake, I reserved: "+fresh.name+"\nPieces: "+qty+"\nPrice each: "+money(fresh.price)+"\nTotal: "+money(total)+"\nDeposit to pay now (50%): "+money(deposit)+"\nBalance on delivery: "+money(balance)+"\nReserved for 30 minutes. Please confirm payment details.";
   await load();
   location.href="https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent(msg);
  }catch(e){alert("Reserve failed, try again.");btn.disabled=false;updateModal()}
