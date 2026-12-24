@@ -47,3 +47,16 @@ footer{text-align:center;color:#666;padding:28px}
 .qtyRow{display:flex;align-items:center;gap:14px}.qtyRow button{width:54px;height:54px;border-radius:17px;border:1px solid #333;background:#222;color:#fff;font-size:28px;font-weight:900}
 .qtyRow b{font-size:28px;min-width:44px;text-align:center}.smallNote{color:#888;text-align:center;font-size:13px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+/* SUPPLIER JAKE BLACK + BLUE */
+body{background:#05070D!important;color:#fff!important}
+header,.bottomNav,#drawer{background:#05070D!important;border-color:#123!important}
+.hero{background:linear-gradient(135deg,#05070D,#001A3D)!important;color:#fff!important}
+.card,.stat,.modalBox{background:#0D1526!important;color:#fff!important;border:1px solid #12365E!important}
+.primary,.chip.active{background:#0077FF!important;color:#fff!important;border-color:#0077FF!important}
+.price{color:#00AAFF!important}
+.catTag,.catTag2{background:#0077FF!important;color:#fff!important}
+.chip{background:#0D1526!important;color:#fff!important;border:1px solid #0077FF!important}
+.drawerBtn{background:#0D1526!important;color:#fff!important}
+.searchWrap input{background:#0D1526!important;color:#fff!important;border:1px solid #0077FF!important}
+.logo p,.drawerTop p{color:#00AAFF!important}
+.wa{background:#25D366!important;color:#fff!important}
